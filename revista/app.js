@@ -76,8 +76,11 @@
     return true;
   }
 
-  function matches(p) {
-    if (state.section !== "all" && p.section !== state.section) return false;
+  function matchesCard(card) {
+    var p = byKey[card.getAttribute("data-key")];
+    if (!p) return false;
+    var sec = card.getAttribute("data-section");
+    if (state.section !== "all" && sec !== state.section) return false;
     if (state.cat !== "all" && p.cat !== state.cat) return false;
     if (!inPrice(p.price, state.price)) return false;
     if (state.q) {
@@ -88,21 +91,22 @@
   }
 
   function applyFilters() {
-    var visible = 0;
+    var visibleKeys = {};
     var secVisible = {};
     document.querySelectorAll(".card[data-key]").forEach(function (card) {
-      var p = byKey[card.getAttribute("data-key")];
-      var ok = p && matches(p);
+      var ok = matchesCard(card);
       card.hidden = !ok;
       if (ok) {
-        visible += 1;
-        secVisible[p.section] = (secVisible[p.section] || 0) + 1;
+        visibleKeys[card.getAttribute("data-key")] = true;
+        var id = card.getAttribute("data-section");
+        secVisible[id] = (secVisible[id] || 0) + 1;
       }
     });
     document.querySelectorAll(".sec[data-section]").forEach(function (sec) {
       var id = sec.getAttribute("data-section");
       sec.hidden = !secVisible[id];
     });
+    var visible = Object.keys(visibleKeys).length;
     var empty = document.getElementById("empty-results");
     if (empty) empty.hidden = visible > 0;
     var count = document.getElementById("result-count");
