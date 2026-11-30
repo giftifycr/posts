@@ -168,7 +168,7 @@
     };
     var lines = [];
     if (forGiftify) {
-      lines.push("Hola, esta es la carta a Santa de " + name + (age ? " (" + age + " años)" : "") + ", de la revista navideña Giftify.");
+      lines.push("Hola, esta es la carta a Santa de " + name + (age ? " (" + age + " años)" : "") + ", desde Giftify.");
       lines.push("");
     }
     lines.push("Querido Santa:");
@@ -226,7 +226,7 @@
     var send = document.getElementById("send-letter");
     var emptyList = items.length === 0;
     if (share) {
-      share.href = WA_SHARE + encodeURIComponent("🎄 Carta a Santa — Revista de Navidad Giftify\n\n" + letterText(false));
+      share.href = WA_SHARE + encodeURIComponent("🎄 Carta a Santa — Giftify\n\n" + letterText(false));
       share.classList.toggle("is-disabled", emptyList);
       if (emptyList) share.setAttribute("aria-disabled", "true");
       else share.removeAttribute("aria-disabled");
